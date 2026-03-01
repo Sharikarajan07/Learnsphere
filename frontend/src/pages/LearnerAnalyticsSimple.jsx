@@ -107,14 +107,12 @@ const LearnerAnalytics = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex">
+      <div className="min-h-screen page-bg flex">
         <LearnerSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <div className="flex-1 md:ml-64">
-          <div className="flex items-center justify-center h-screen">
-            <div className="text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto mb-4"></div>
-              <p className="text-gray-600">Loading analytics...</p>
-            </div>
+          <div className="flex flex-col items-center justify-center h-screen">
+            <div className="w-14 h-14 border-[3px] border-indigo-100 border-t-indigo-600 rounded-full animate-spin"></div>
+            <p className="mt-6 text-gray-500 font-medium text-sm animate-pulse">Loading analytics...</p>
           </div>
         </div>
       </div>
@@ -123,16 +121,16 @@ const LearnerAnalytics = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 flex">
+      <div className="min-h-screen page-bg flex">
         <LearnerSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <div className="flex-1 md:ml-64">
           <div className="p-8">
-            <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-              <h2 className="text-xl font-bold text-red-700 mb-2">Error Loading Analytics</h2>
-              <p className="text-red-600 mb-4">{error}</p>
+            <div className="bg-red-50 border border-red-200 rounded-2xl p-6 animate-fade-in-up">
+              <h2 className="text-lg font-bold text-red-700 mb-2">Error Loading Analytics</h2>
+              <p className="text-red-600 text-sm mb-4">{error}</p>
               <button 
                 onClick={fetchData}
-                className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition"
+                className="px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-xl hover:bg-red-700 transition"
               >
                 Retry
               </button>
@@ -146,92 +144,92 @@ const LearnerAnalytics = () => {
   const stats = calculateStats()
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 flex">
+    <div className="min-h-screen page-bg flex">
       <LearnerSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       
       <div className="flex-1 md:ml-64">
-        <header className="bg-white/80 backdrop-blur-lg border-b border-gray-200 px-4 md:px-8 py-6 sticky top-0 z-30 shadow-sm">
+        <header className="premium-header px-4 md:px-8 py-5 sticky top-0 z-30">
           <div className="flex items-center space-x-4">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="md:hidden text-gray-600 hover:text-gray-900 transition"
+              className="md:hidden p-2 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all"
             >
-              <Menu size={24} />
+              <Menu size={22} />
             </button>
             <div>
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                Learning Analytics
-              </h1>
-              <p className="text-sm text-gray-600 mt-1">Track your progress and achievements</p>
+              <h1 className="text-2xl font-bold text-gray-900">Learning Analytics</h1>
+              <p className="text-sm text-gray-500 mt-0.5">Track your progress and achievements</p>
             </div>
           </div>
         </header>
 
-        <div className="p-4 md:p-8 space-y-8">
+        <div className="p-4 md:p-8 space-y-6">
           {/* Stats Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500 hover:shadow-xl transition-shadow">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 stagger-children">
+            <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-shadow animate-fade-in-up">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <BookOpen className="text-blue-600" size={24} />
+                <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+                  <BookOpen className="text-blue-500" size={20} />
                 </div>
-                <span className="text-sm font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+                <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg uppercase tracking-wider">
                   Active
                 </span>
               </div>
-              <p className="text-3xl font-bold text-gray-900 mb-1">{stats.activeCourses}</p>
-              <p className="text-sm text-gray-600 font-medium">Active Courses</p>
+              <p className="text-3xl font-black text-gray-900 mb-0.5">{stats.activeCourses}</p>
+              <p className="text-xs text-gray-500 font-medium">Active Courses</p>
             </div>
 
-            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500 hover:shadow-xl transition-shadow">
+            <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-shadow animate-fade-in-up">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                  <Target className="text-green-600" size={24} />
+                <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center">
+                  <Target className="text-emerald-500" size={20} />
                 </div>
-                <span className="text-sm font-semibold text-green-600 bg-green-50 px-3 py-1 rounded-full">
+                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg uppercase tracking-wider">
                   Progress
                 </span>
               </div>
-              <p className="text-3xl font-bold text-gray-900 mb-1">{stats.completionRate}%</p>
-              <p className="text-sm text-gray-600 font-medium">Completion Rate</p>
+              <p className="text-3xl font-black text-gray-900 mb-0.5">{stats.completionRate}%</p>
+              <p className="text-xs text-gray-500 font-medium">Completion Rate</p>
             </div>
 
-            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-amber-500 hover:shadow-xl transition-shadow">
+            <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-shadow animate-fade-in-up">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
-                  <Clock className="text-amber-600" size={24} />
+                <div className="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center">
+                  <Clock className="text-amber-500" size={20} />
                 </div>
-                <span className="text-sm font-semibold text-amber-600 bg-amber-50 px-3 py-1 rounded-full">
+                <span className="text-[10px] font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg uppercase tracking-wider">
                   Time
                 </span>
               </div>
-              <p className="text-3xl font-bold text-gray-900 mb-1">{formatTime(stats.totalTimeSpent)}</p>
-              <p className="text-sm text-gray-600 font-medium">Total Time Invested</p>
+              <p className="text-3xl font-black text-gray-900 mb-0.5">{formatTime(stats.totalTimeSpent)}</p>
+              <p className="text-xs text-gray-500 font-medium">Total Time Invested</p>
             </div>
 
-            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-purple-500 hover:shadow-xl transition-shadow">
+            <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-shadow animate-fade-in-up">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <Award className="text-purple-600" size={24} />
+                <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center">
+                  <Award className="text-purple-500" size={20} />
                 </div>
-                <span className="text-sm font-semibold text-purple-600 bg-purple-50 px-3 py-1 rounded-full">
+                <span className="text-[10px] font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-lg uppercase tracking-wider">
                   Done
                 </span>
               </div>
-              <p className="text-3xl font-bold text-gray-900 mb-1">{stats.completedLessons}</p>
-              <p className="text-sm text-gray-600 font-medium">Lessons Completed</p>
+              <p className="text-3xl font-black text-gray-900 mb-0.5">{stats.completedLessons}</p>
+              <p className="text-xs text-gray-500 font-medium">Lessons Completed</p>
             </div>
           </div>
 
           {/* Main Progress Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in-up" style={{animationDelay: '200ms'}}>
             {/* Overall Progress Circle */}
-            <div className="lg:col-span-2 bg-white rounded-xl shadow-lg p-8">
+            <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
               <div className="flex items-center mb-6">
-                <TrendingUp className="text-indigo-600 mr-3" size={28} />
+                <div className="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center mr-3">
+                  <TrendingUp className="text-white" size={20} />
+                </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900">Overall Progress</h2>
-                  <p className="text-sm text-gray-600">Your learning journey at a glance</p>
+                  <h2 className="text-lg font-bold text-gray-900">Overall Progress</h2>
+                  <p className="text-xs text-gray-500">Your learning journey at a glance</p>
                 </div>
               </div>
               
@@ -278,8 +276,8 @@ const LearnerAnalytics = () => {
             </div>
 
             {/* Course Status Breakdown */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-bold text-gray-900 mb-6">Course Status</h3>
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-6">Course Status</h3>
               <div className="space-y-4">
                 <div className="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
                   <div className="flex items-center">
@@ -309,9 +307,11 @@ const LearnerAnalytics = () => {
           </div>
 
           {/* Your Courses - Bar Chart Visualization */}
-          <div className="bg-white rounded-xl shadow-lg p-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-              <CheckCircle className="text-indigo-600 mr-3" size={28} />
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 animate-fade-in-up" style={{animationDelay: '300ms'}}>
+            <h2 className="text-lg font-bold text-gray-900 mb-6 flex items-center">
+              <div className="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center mr-3">
+                <CheckCircle className="text-indigo-600" size={20} />
+              </div>
               Your Courses Progress
             </h2>
             
@@ -329,10 +329,10 @@ const LearnerAnalytics = () => {
                   const color = colors[index % colors.length]
                   
                   return (
-                    <div key={enrollment.id} className="border rounded-lg p-5 hover:shadow-md transition-shadow">
+                    <div key={enrollment.id} className="border border-gray-100 rounded-xl p-5 hover:shadow-md transition-shadow">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3">
                         <div className="mb-2 sm:mb-0">
-                          <h3 className="text-lg font-bold text-gray-900">{enrollment.course?.title || 'Unknown Course'}</h3>
+                          <h3 className="text-base font-bold text-gray-900">{enrollment.course?.title || 'Unknown Course'}</h3>
                           <div className="flex items-center gap-3 mt-1">
                             <span className={`text-xs font-semibold ${color.text} ${color.light} px-2 py-1 rounded-full`}>
                               {enrollment.status}
@@ -372,32 +372,38 @@ const LearnerAnalytics = () => {
           </div>
 
           {/* Learning Insights */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl shadow-lg p-6 text-white">
-              <div className="flex items-center justify-between mb-4">
-                <TrendingUp size={32} />
-                <span className="text-4xl font-bold opacity-20">📈</span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 animate-fade-in-up" style={{animationDelay: '400ms'}}>
+            <div className="gradient-bg rounded-2xl shadow-xl shadow-indigo-500/20 p-6 text-white relative overflow-hidden">
+              <div className="absolute -top-10 -right-10 w-24 h-24 bg-white/[0.06] rounded-full blur-xl"></div>
+              <div className="relative z-10">
+                <div className="w-10 h-10 bg-white/[0.1] rounded-xl flex items-center justify-center mb-4">
+                  <TrendingUp size={20} />
+                </div>
+                <h3 className="text-lg font-bold mb-1.5">Keep Going!</h3>
+                <p className="text-indigo-200 text-sm">You're making great progress. Stay consistent!</p>
               </div>
-              <h3 className="text-xl font-bold mb-2">Keep Going!</h3>
-              <p className="text-blue-100">You're making great progress. Stay consistent!</p>
             </div>
 
-            <div className="bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl shadow-lg p-6 text-white">
-              <div className="flex items-center justify-between mb-4">
-                <Award size={32} />
-                <span className="text-4xl font-bold opacity-20">🏆</span>
+            <div className="bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl shadow-xl shadow-purple-500/20 p-6 text-white relative overflow-hidden">
+              <div className="absolute -top-10 -right-10 w-24 h-24 bg-white/[0.06] rounded-full blur-xl"></div>
+              <div className="relative z-10">
+                <div className="w-10 h-10 bg-white/[0.1] rounded-xl flex items-center justify-center mb-4">
+                  <Award size={20} />
+                </div>
+                <h3 className="text-lg font-bold mb-1.5">Great Work!</h3>
+                <p className="text-purple-200 text-sm">{stats.completedLessons} lessons completed so far</p>
               </div>
-              <h3 className="text-xl font-bold mb-2">Great Work!</h3>
-              <p className="text-purple-100">{stats.completedLessons} lessons completed so far</p>
             </div>
 
-            <div className="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl shadow-lg p-6 text-white">
-              <div className="flex items-center justify-between mb-4">
-                <Clock size={32} />
-                <span className="text-4xl font-bold opacity-20">⏰</span>
+            <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl shadow-xl shadow-emerald-500/20 p-6 text-white relative overflow-hidden">
+              <div className="absolute -top-10 -right-10 w-24 h-24 bg-white/[0.06] rounded-full blur-xl"></div>
+              <div className="relative z-10">
+                <div className="w-10 h-10 bg-white/[0.1] rounded-xl flex items-center justify-center mb-4">
+                  <Clock size={20} />
+                </div>
+                <h3 className="text-lg font-bold mb-1.5">Time Invested</h3>
+                <p className="text-emerald-200 text-sm">{formatTime(stats.totalTimeSpent)} of focused learning</p>
               </div>
-              <h3 className="text-xl font-bold mb-2">Time Invested</h3>
-              <p className="text-green-100">{formatTime(stats.totalTimeSpent)} of focused learning</p>
             </div>
           </div>
         </div>

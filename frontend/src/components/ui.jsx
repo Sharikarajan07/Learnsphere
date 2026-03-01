@@ -27,7 +27,7 @@ export const Button = ({ children, variant = 'primary', size = 'md', className =
 export const Card = ({ children, className = '', ...props }) => {
   return (
     <div 
-      className={`bg-white rounded-lg shadow-md p-6 ${className}`}
+      className={`bg-white rounded-2xl shadow-sm border border-gray-100 p-6 ${className}`}
       {...props}
     >
       {children}
@@ -95,9 +95,9 @@ export const Progress = ({ value, max = 100, className = '' }) => {
   const percentage = (value / max) * 100
 
   return (
-    <div className={`w-full bg-gray-200 rounded-full h-2 ${className}`}>
+    <div className={`w-full bg-gray-100 rounded-full h-2 ${className}`}>
       <div
-        className="bg-primary-600 h-2 rounded-full transition-all"
+        className="bg-gradient-to-r from-indigo-500 to-purple-500 h-2 rounded-full transition-all duration-500"
         style={{ width: `${percentage}%` }}
       />
     </div>

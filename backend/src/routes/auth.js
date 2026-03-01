@@ -1,10 +1,26 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const passport = require('../config/passport');
 const prisma = require('../config/database');
 const { authenticate } = require('../middleware/auth');
 
 const router = express.Router();
+
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
+
+// ─── Helper: issue JWT & redirect to frontend callback ────────────────────────
+const issueTokenAndRedirect = (res, user) => {
+  const token = jwt.sign(
+    { id: user.id, email: user.email, role: user.role },
+    process.env.JWT_SECRET,
+    { expiresIn: '7d' }
+  );
+  const encoded = encodeURIComponent(
+    JSON.stringify({ id: user.id, name: user.name, email: user.email, role: user.role })
+  );
+  res.redirect(`${FRONTEND_URL}/auth/callback?token=${token}&user=${encoded}`);
+};
 
 // Register
 router.post('/register', async (req, res) => {
@@ -129,5 +145,35 @@ router.get('/me', authenticate, async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch user' });
   }
 });
+
+// ─── Google OAuth ────────────────────────────────────────────────────────────
+router.get(
+  '/google',
+  passport.authenticate('google', { scope: ['profile', 'email'], session: false })
+);
+
+router.get(
+  '/google/callback',
+  passport.authenticate('google', {
+    session: false,
+    failureRedirect: `${FRONTEND_URL}/login?error=oauth_failed`,
+  }),
+  (req, res) => issueTokenAndRedirect(res, req.user)
+);
+
+// ─── GitHub OAuth ─────────────────────────────────────────────────────────────
+router.get(
+  '/github',
+  passport.authenticate('github', { scope: ['user:email'], session: false })
+);
+
+router.get(
+  '/github/callback',
+  passport.authenticate('github', {
+    session: false,
+    failureRedirect: `${FRONTEND_URL}/login?error=oauth_failed`,
+  }),
+  (req, res) => issueTokenAndRedirect(res, req.user)
+);
 
 module.exports = router;

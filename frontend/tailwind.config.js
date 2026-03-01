@@ -38,18 +38,60 @@ export default {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
       },
       animation: {
-        'fade-in-up': 'fadeInUp 0.5s ease-out',
+        'fade-in-up': 'fadeInUp 0.5s ease-out both',
+        'fade-in': 'fadeIn 0.4s ease-out both',
+        'scale-in': 'scaleIn 0.4s ease-out both',
+        'slide-in-left': 'slideInLeft 0.5s ease-out both',
+        'slide-in-right': 'slideInRight 0.5s ease-out both',
         'pulse-subtle': 'pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'shimmer': 'shimmer 2s linear infinite',
+        'float': 'float 3s ease-in-out infinite',
+        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
       },
       keyframes: {
         fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        scaleIn: {
+          '0%': { opacity: '0', transform: 'scale(0.92)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        slideInLeft: {
+          '0%': { opacity: '0', transform: 'translateX(-20px)' },
+          '100%': { opacity: '1', transform: 'translateX(0)' },
+        },
+        slideInRight: {
+          '0%': { opacity: '0', transform: 'translateX(20px)' },
+          '100%': { opacity: '1', transform: 'translateX(0)' },
         },
         pulseSubtle: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.8' },
-        }
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
+        pulseGlow: {
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(99, 102, 241, 0.4)' },
+          '50%': { boxShadow: '0 0 20px 4px rgba(99, 102, 241, 0.15)' },
+        },
+      },
+      boxShadow: {
+        'premium': '0 4px 24px -2px rgba(99, 102, 241, 0.12), 0 2px 8px -2px rgba(99, 102, 241, 0.08)',
+        'premium-lg': '0 8px 40px -4px rgba(99, 102, 241, 0.18), 0 4px 16px -4px rgba(99, 102, 241, 0.1)',
+        'glow-indigo': '0 0 24px -4px rgba(99, 102, 241, 0.3)',
+        'glow-purple': '0 0 24px -4px rgba(139, 92, 246, 0.3)',
+        'inner-glow': 'inset 0 1px 2px 0 rgba(255, 255, 255, 0.1)',
       }
     },
   },

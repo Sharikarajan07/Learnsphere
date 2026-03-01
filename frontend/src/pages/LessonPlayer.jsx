@@ -1,9 +1,60 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { Button, Badge } from '../components/ui'
-import { ArrowLeft, ArrowRight, CheckCircle, Menu, X, PlayCircle, FileText, Image as ImageIcon, Lock, AlertCircle } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle, Menu, X, PlayCircle, FileText, Image as ImageIcon, Lock, AlertCircle, ExternalLink } from 'lucide-react'
 import api from '../services/api'
 import { useToast } from '../context/ToastContext'
+
+// Lightweight YouTube player component - shows thumbnail, loads iframe on click
+const YouTubeEmbed = ({ videoId, title }) => {
+  const [playing, setPlaying] = useState(false)
+  const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
+  const fallbackThumbnail = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+  const [imgSrc, setImgSrc] = useState(thumbnailUrl)
+
+  if (playing) {
+    return (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`}
+        title={title}
+        className="w-full h-full"
+        frameBorder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    )
+  }
+
+  return (
+    <div
+      className="relative w-full h-full cursor-pointer group"
+      onClick={() => setPlaying(true)}
+    >
+      {/* Thumbnail */}
+      <img
+        src={imgSrc}
+        alt={title}
+        className="w-full h-full object-cover"
+        onError={() => setImgSrc(fallbackThumbnail)}
+      />
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors" />
+      {/* Play button */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="w-20 h-20 bg-red-600 rounded-2xl flex items-center justify-center shadow-2xl group-hover:bg-red-500 group-hover:scale-110 transition-all duration-200">
+          <svg className="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </div>
+      </div>
+      {/* Title overlay */}
+      <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+        <p className="text-white text-sm font-medium truncate">{title}</p>
+        <p className="text-white/70 text-xs mt-1">Click to play</p>
+      </div>
+    </div>
+  )
+}
 
 const LessonPlayer = () => {
   const { id } = useParams()
@@ -281,30 +332,27 @@ const LessonPlayer = () => {
 
     return (
       <div className="w-full">
-        <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg border border-gray-200 shadow-lg flex items-center justify-center">
-          {isYouTube ? (
-            <div className="text-center p-8">
-              <div className="w-20 h-20 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">{lesson.title}</h3>
-              <p className="text-gray-600 mb-6">Click the button below to watch this video on YouTube</p>
-              <button
-                onClick={openYouTubeLink}
-                className="px-8 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors font-medium text-lg shadow-md hover:shadow-lg transform hover:scale-105 transition-transform"
-              >
-                Open YouTube Link
-              </button>
-            </div>
+        <div className="aspect-video bg-black rounded-xl overflow-hidden shadow-lg">
+          {isYouTube && videoId ? (
+            <YouTubeEmbed videoId={videoId} title={lesson.title} />
           ) : (
-            <video controls className="w-full h-full rounded-lg" preload="metadata">
+            <video controls className="w-full h-full" preload="metadata">
               <source src={lesson.contentUrl} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
           )}
         </div>
+        {isYouTube && videoId && (
+          <div className="mt-2 text-right">
+            <button
+              onClick={openYouTubeLink}
+              className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-indigo-600 transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              Open on YouTube
+            </button>
+          </div>
+        )}
       </div>
     )
   }, [lesson?.id, lesson?.contentUrl, lesson?.title])
@@ -479,9 +527,34 @@ const LessonPlayer = () => {
             )}
 
             {lesson.type === 'DOCUMENT' && (
-              <div className="bg-white text-black p-4 rounded-lg mb-8 h-[80vh]">
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm mb-8 overflow-hidden">
                 {lesson.contentUrl.endsWith('.pdf') ? (
-                  <iframe src={`https://docs.google.com/viewer?url=${encodeURIComponent(lesson.contentUrl)}&embedded=true`} className="w-full h-full border-none" />
+                  <div className="relative" style={{ height: '80vh' }}>
+                    <iframe
+                      src={lesson.contentUrl}
+                      className="w-full h-full border-none"
+                      title={lesson.title}
+                    />
+                    {/* Fallback bar at bottom */}
+                    <div className="absolute bottom-0 left-0 right-0 bg-gray-50 border-t border-gray-200 px-4 py-2 flex items-center justify-between">
+                      <span className="text-sm text-gray-500">Having trouble viewing? </span>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => window.open(`https://docs.google.com/viewer?url=${encodeURIComponent(lesson.contentUrl)}&embedded=true`, '_blank')}
+                          className="text-sm text-indigo-600 hover:text-indigo-800 font-medium"
+                        >
+                          Open in Google Viewer
+                        </button>
+                        <span className="text-gray-300">|</span>
+                        <button
+                          onClick={() => window.open(lesson.contentUrl, '_blank')}
+                          className="text-sm text-indigo-600 hover:text-indigo-800 font-medium"
+                        >
+                          Download PDF
+                        </button>
+                      </div>
+                    </div>
+                  </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center h-full">
                     <FileText size={48} className="text-gray-400 mb-4" />

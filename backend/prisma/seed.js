@@ -139,7 +139,7 @@ async function main() {
                     {
                         title: 'Big-O Complexity Cheat Sheet',
                         type: 'DOCUMENT',
-                        contentUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+                        contentUrl: 'https://web.mit.edu/16.070/www/lecture/big_o.pdf',
                         description: 'Reference guide for time and space complexity analysis.',
                         order: 5,
                         duration: 10,
@@ -260,7 +260,7 @@ async function main() {
                     {
                         title: 'Common Behavioral Questions & Answers',
                         type: 'DOCUMENT',
-                        contentUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+                        contentUrl: 'https://hwpi.harvard.edu/files/ocs/files/hes-resume-cover-letter-guide.pdf',
                         description: 'Comprehensive list of 50+ common behavioral interview questions with sample answers.',
                         order: 3,
                         duration: 20,
@@ -389,7 +389,7 @@ async function main() {
                     {
                         title: 'Resume Templates',
                         type: 'DOCUMENT',
-                        contentUrl: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf',
+                        contentUrl: 'https://hwpi.harvard.edu/files/ocs/files/hes-resume-cover-letter-guide.pdf',
                         description: 'Professional resume templates in multiple formats.',
                         order: 3,
                         duration: 5,

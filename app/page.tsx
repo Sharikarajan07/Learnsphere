@@ -88,7 +88,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-screen overflow-hidden bg-background">
       <Sidebar
         currentPage={resolvedPage}
         onNavigate={(page) => navigate(page)}
@@ -97,7 +97,11 @@ export default function Home() {
       />
       <div className="flex flex-1 flex-col overflow-hidden">
         <TopBar onMenuClick={() => setSidebarOpen(true)} onNavigate={navigate} />
-        <main className="flex-1 overflow-y-auto">{renderPage()}</main>
+        <main className="flex-1 overflow-y-auto bg-gradient-to-br from-background via-background to-muted/30">
+          <div className="animate-fade-in">
+            {renderPage()}
+          </div>
+        </main>
       </div>
     </div>
   )

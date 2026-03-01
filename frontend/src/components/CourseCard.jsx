@@ -71,24 +71,24 @@ const CourseCard = ({ course, enrollment, viewMode = 'grid', isAdmin = false, on
     if (viewMode === 'grid') {
         return (
             <div
-                className="group bg-white rounded-3xl border border-gray-100 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 overflow-hidden relative flex flex-col h-full cursor-pointer"
+                className="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden relative flex flex-col h-full cursor-pointer"
                 onClick={() => navigate(isAdmin ? `/admin/course/${course.id}/edit` : `/course/${course.id}`)}
             >
                 {/* Image & Overlay */}
-                <div className="relative h-52 overflow-hidden bg-gradient-to-br from-gray-100 to-gray-50">
+                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
                     {!imgError && course.image ? (
                         <img
                             src={course.image}
                             alt={course.title}
-                            className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                             onError={() => setImgError(true)}
                         />
                     ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 text-gray-300">
-                            <BookOpen size={56} strokeWidth={1.5} />
+                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-50 to-purple-50 text-indigo-200">
+                            <BookOpen size={48} strokeWidth={1.5} />
                         </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                     {/* Status Badge (Admin only) */}
                     {isAdmin && (
@@ -104,41 +104,41 @@ const CourseCard = ({ course, enrollment, viewMode = 'grid', isAdmin = false, on
                 </div>
 
                 {/* Content */}
-                <div className="p-7 flex-1 flex flex-col">
+                <div className="p-5 flex-1 flex flex-col">
                     <div className="flex-1">
-                        <h3 className="text-xl font-black text-gray-900 mb-3 leading-tight group-hover:text-indigo-600 transition-colors line-clamp-2">
+                        <h3 className="text-base font-bold text-gray-900 mb-2 leading-snug group-hover:text-indigo-600 transition-colors line-clamp-2">
                             {course.title}
                         </h3>
-                        <p className="text-gray-500 text-sm line-clamp-2 mb-5 h-10 leading-relaxed">
+                        <p className="text-gray-500 text-sm line-clamp-2 mb-4 leading-relaxed">
                             {course.description || 'No description provided.'}
                         </p>
 
                         {/* Tags */}
                         {course.tags && course.tags.length > 0 && (
-                            <div className="flex flex-wrap gap-2 mb-5">
+                            <div className="flex flex-wrap gap-1.5 mb-4">
                                 {course.tags.slice(0, 3).map((tag, index) => (
-                                    <Badge key={index} variant="secondary" className="text-xs py-1 px-3 bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100 rounded-full">{tag}</Badge>
+                                    <span key={index} className="text-[10px] py-0.5 px-2.5 bg-indigo-50 text-indigo-600 font-semibold border border-indigo-100/50 rounded-full">{tag}</span>
                                 ))}
                             </div>
                         )}
 
                         {/* Metadata Row */}
-                        <div className="flex items-center space-x-4 text-xs text-gray-500 mb-4 p-4 bg-gradient-to-br from-gray-50 to-white rounded-xl border border-gray-100 shadow-sm">
-                            <span className="flex items-center font-semibold"><Clock size={14} className="mr-1.5 text-indigo-500" /> {calculateTotalDuration(course)}</span>
-                            <span className="flex items-center font-semibold"><Layers size={14} className="mr-1.5 text-purple-500" /> {course.lessonCount || 0} Lessons</span>
+                        <div className="flex items-center space-x-3 text-[11px] text-gray-400 mb-4 p-3 bg-gray-50 rounded-xl border border-gray-100">
+                            <span className="flex items-center font-semibold"><Clock size={12} className="mr-1 text-indigo-400" /> {calculateTotalDuration(course)}</span>
+                            <span className="flex items-center font-semibold"><Layers size={12} className="mr-1 text-purple-400" /> {course.lessonCount || 0} Lessons</span>
                             {course.quizCount > 0 && (
-                                <span className="flex items-center font-semibold"><HelpCircle size={14} className="mr-1.5 text-blue-500" /> {course.quizCount} Quiz</span>
+                                <span className="flex items-center font-semibold"><HelpCircle size={12} className="mr-1 text-blue-400" /> {course.quizCount} Quiz</span>
                             )}
                             {course.accessRule === 'PAID' && (
-                                <Badge variant="secondary" className="bg-gradient-to-r from-amber-100 to-amber-50 text-amber-800 border-amber-200 font-bold shadow-sm">
+                                <span className="ml-auto font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-100">
                                     ${course.price}
-                                </Badge>
+                                </span>
                             )}
                         </div>
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
                         {isAdmin ? (
                             <div className="flex items-center gap-2 w-full">
                                 <Button
